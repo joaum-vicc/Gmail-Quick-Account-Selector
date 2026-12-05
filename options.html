@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="system">
+<head>
+  <meta charset="UTF-8">
+  <title>Contas do Gmail</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Suas contas do Gmail</h1>
+  <p class="sub">Cadastre as contas que devem aparecer na tela de escolha</p>
+
+  <div class="panel">
+    <strong>Adicionar conta</strong>
+    <label for="email">E-mail (o mesmo que você usa para entrar no Gmail)</label>
+    <input type="email" id="email" placeholder="voce@gmail.com">
+    <label for="name">Nome (opcional)</label>
+    <input type="text" id="name" placeholder="Pessoal, Trabalho, Faculdade...">
+    <label for="photo">Foto (opcional)</label>
+    <input type="file" id="photo" accept="image/*">
+    <button class="primary" id="add">Adicionar</button>
+    <p class="msg" id="status"></p>
+  </div>
+
+  <div class="panel">
+    <strong>Contas cadastradas</strong>
+    <div id="list"></div>
+  </div>
+
+  <div class="links"><a class="link" href="chooser.html">← Voltar à tela de escolha</a></div>
+
+  <script src="common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

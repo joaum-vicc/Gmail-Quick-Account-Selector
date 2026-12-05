@@ -1,0 +1,141 @@
+/* Paleta inspirada no Gmail */
+:root {
+  color-scheme: light;
+  --bg: #f6f8fc;
+  --card: #ffffff;
+  --card-hover: #e9eef6;
+  --text: #1f1f1f;
+  --muted: #5f6368;
+  --border: #e1e3e1;
+  --accent: #0b57d0;
+  --on-accent: #ffffff;
+  --selected: #d3e3fd;
+  --on-selected: #041e49;
+  --danger: #b3261e;
+  --shadow: 0 1px 3px rgba(60, 64, 67, .3), 0 4px 8px 3px rgba(60, 64, 67, .15);
+}
+
+/* Escuro: segue o sistema quando o tema é "system" */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"], :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #131314;
+    --card: #1e1f20;
+    --card-hover: #2d2f31;
+    --text: #e3e3e3;
+    --muted: #c4c7c5;
+    --border: #444746;
+    --accent: #a8c7fa;
+    --on-accent: #062e6f;
+    --selected: #0842a0;
+    --on-selected: #d3e3fd;
+    --danger: #f2b8b5;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 4px 8px 3px rgba(0, 0, 0, .35);
+  }
+}
+
+/* Escuro: escolhido manualmente */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131314;
+  --card: #1e1f20;
+  --card-hover: #2d2f31;
+  --text: #e3e3e3;
+  --muted: #c4c7c5;
+  --border: #444746;
+  --accent: #a8c7fa;
+  --on-accent: #062e6f;
+  --selected: #0842a0;
+  --on-selected: #d3e3fd;
+  --danger: #f2b8b5;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 4px 8px 3px rgba(0, 0, 0, .35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+  font-family: "Google Sans", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex; flex-direction: column; align-items: center; padding: 72px 20px 48px;
+}
+h1 { font-size: 1.75rem; font-weight: 400; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 36px; }
+
+/* Cartões de conta */
+.grid { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; max-width: 900px; }
+.card {
+  width: 190px; background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+  padding: 24px 16px; text-align: center; cursor: pointer; color: inherit; text-decoration: none;
+  transition: background .15s, box-shadow .15s, border-color .15s;
+}
+.card:hover, .card:focus-visible {
+  background: var(--card-hover); border-color: var(--accent); box-shadow: var(--shadow); outline: none;
+}
+.avatar {
+  width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 12px; object-fit: cover;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.9rem; font-weight: 500;
+}
+.name { font-weight: 500; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.email { font-size: .8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Botão de configurações (canto superior direito) */
+.settings { position: fixed; top: 12px; right: 12px; z-index: 10; }
+.icon-btn {
+  width: 32px; height: 32px; padding: 0; margin: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.icon-btn:hover, .icon-btn:focus-visible { background: var(--card-hover); color: var(--text); outline: none; }
+.icon-btn svg { width: 18px; height: 18px; }
+.menu {
+  position: absolute; top: 40px; right: 0; width: 230px; padding: 8px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow);
+}
+.menu[hidden] { display: none; }
+.menu-label { font-size: .75rem; color: var(--muted); padding: 6px 8px 4px; }
+.seg { display: flex; gap: 4px; padding: 0 4px 8px; }
+.seg button {
+  flex: 1; height: 36px; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 18px;
+  background: transparent; color: var(--muted); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.seg button svg { width: 18px; height: 18px; }
+.seg button:hover { background: var(--card-hover); color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--selected); color: var(--on-selected); border-color: transparent; }
+.menu hr { border: 0; border-top: 1px solid var(--border); margin: 4px 0; }
+.menu a {
+  display: block; padding: 10px 12px; border-radius: 10px; color: var(--text);
+  text-decoration: none; font-size: .9rem;
+}
+.menu a:hover, .menu a:focus-visible { background: var(--card-hover); outline: none; }
+
+/* Página de opções */
+.links { margin-top: 12px; display: flex; gap: 20px; font-size: .9rem; }
+a.link { color: var(--accent); text-decoration: none; }
+a.link:hover { text-decoration: underline; }
+.panel {
+  background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+  padding: 24px; width: 100%; max-width: 520px; margin-bottom: 24px;
+}
+label { display: block; font-size: .85rem; color: var(--muted); margin: 12px 0 4px; }
+input[type=text], input[type=email] {
+  width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-size: 1rem;
+}
+input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.primary {
+  margin-top: 16px; padding: 10px 24px; border: 0; border-radius: 20px;
+  background: var(--accent); color: var(--on-accent); font-size: .95rem; font-weight: 500; cursor: pointer;
+}
+button.primary:hover { filter: brightness(1.1); }
+button.danger {
+  background: transparent; color: var(--danger); border: 0; border-radius: 16px;
+  padding: 6px 12px; cursor: pointer; font-size: .85rem;
+}
+button.danger:hover { background: var(--card-hover); }
+.row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.row:last-child { border-bottom: 0; }
+.row .avatar { width: 40px; height: 40px; font-size: 1.1rem; margin: 0; flex-shrink: 0; }
+.row .info { flex: 1; min-width: 0; }
+.msg { color: var(--muted); }
