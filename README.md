@@ -1,4 +1,4 @@
-# Gmail Account Picker
+# Gmail Quick Account Selector
 
 Extensão para Chrome/Brave que mostra uma tela de escolha de conta sempre que você abre o Gmail
 (`mail.google.com`), em vez de entrar direto na última conta usada.
